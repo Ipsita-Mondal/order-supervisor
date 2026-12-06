@@ -1,0 +1,10 @@
+{
+  "brand": "the team",
+  "support_lead": "support_lead",
+  "approvers": ["support_lead"],
+  "team": ["support_lead", "support_agent_1", "support_agent_2"],
+  "escalation_contact": "support_lead_backup",
+  "reminder_after_minutes": 60,
+  "customer_update_promise": "1:00 PM",
+  "sim_date": "2026-12-07"
+}
