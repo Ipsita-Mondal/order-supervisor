@@ -308,3 +308,13 @@ This is a pilot demo, not a production system.
 - **Messages:** no customer name, language or quiet hours; one generic template.
 - **The 1:00 PM promise** is fixed text; nothing checks that the promised update actually happens.
 - **Event times:** without `occurred_at`, arrival order is trusted (the brief's events have none).
+
+## Deploy (Render)
+
+The app is pure Python standard library, so deployment is one click on [Render](https://render.com):
+
+1. Push this repo to GitHub (already done) and open Render, then **New, Blueprint**, and pick this repository.
+2. Render reads `render.yaml`, starts `python3 -m supervisor.server`, and generates a `WEBHOOK_SECRET` for you.
+3. Open the service URL to see the dashboard. Courier webhooks go to `POST /webhooks/courier` and must be signed with the secret in an `X-Signature` header (HMAC-SHA256 of the raw body).
+
+The server listens on `$PORT` (set by Render) and on `$HOST` (`0.0.0.0` in `render.yaml`; defaults to `127.0.0.1` locally). On the free plan the service sleeps when idle and its queue and outbox files reset on restart, which is fine for a demo.

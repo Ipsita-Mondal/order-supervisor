@@ -135,12 +135,13 @@ def make_handler(holder: dict):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8080"))
+    host = os.environ.get("HOST", "127.0.0.1")  # set HOST=0.0.0.0 when deploying (e.g. Render)
     holder = {"sup": new_supervisor(resume="--resume" in sys.argv)}
     try:
-        httpd = ThreadingHTTPServer(("127.0.0.1", port), make_handler(holder))
+        httpd = ThreadingHTTPServer((host, port), make_handler(holder))
     except OSError as e:
         sys.exit(f"Cannot listen on port {port} ({e.strerror}). Try another port, e.g.  PORT=8081 python3 -m supervisor.server")
-    print(f"Order Supervisor dashboard + webhook: http://127.0.0.1:{port}   (Ctrl+C to stop)", flush=True)
+    print(f"Order Supervisor dashboard + webhook: http://{host}:{port}   (Ctrl+C to stop)", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,17 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# The app uses only the Python standard library, so there is nothing to install.
+services:
+  - type: web
+    name: order-supervisor
+    runtime: python
+    plan: free
+    buildCommand: python3 --version
+    startCommand: python3 -m supervisor.server
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: HOST
+        value: 0.0.0.0
+      - key: WEBHOOK_SECRET
+        generateValue: true
